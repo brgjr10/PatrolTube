@@ -1,7 +1,7 @@
 # PatrolTube
 FastAPI + yt-dlp web app for searching and displaying Ohio police bodycam and dashcam videos from YouTube. Deployed via Docker at port 8001.
 
-<img width="1904" height="956" alt="image" src="https://github.com/user-attachments/assets/f5dc01ad-08be-4ebe-86c3-13a6008fc8e1" />
+<img width="1280" height="640" alt="image" src="https://github.com/user-attachments/assets/6c91ea0b-7d04-47e7-9227-0e22bf8e2445" />
 
 ## Features
 
