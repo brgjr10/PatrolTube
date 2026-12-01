@@ -1,15 +1,16 @@
-import yt_dlp
 import asyncio
+import json
+import logging
 import os
 import re
-import json
-import time
 import threading
-import logging
+import time
 import urllib.parse
 import urllib.request
-from typing import Optional, Dict, List
-from ohio_detector import calculate_ohio_confidence, is_body_cam_or_dash_cam
+
+import yt_dlp
+
+from ohio_detector import calculate_ohio_confidence
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
