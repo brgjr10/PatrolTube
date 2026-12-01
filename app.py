@@ -1,19 +1,28 @@
-from fastapi import FastAPI, Request, Query, BackgroundTasks, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 import asyncio
+import logging
+import os
+import re
 import secrets
 import threading
 import time
-import re
-import logging
-import os
 from collections import deque
+
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field, field_validator
 
-from scraper import search_ohio_police_videos, search_custom, enrich_videos_metadata, refresh_cache_background, get_cached_videos, load_cache, CACHE_TTL_SECONDS
+from scraper import (
+    CACHE_TTL_SECONDS,
+    enrich_videos_metadata,
+    get_cached_videos,
+    load_cache,
+    refresh_cache_background,
+    search_custom,
+    search_ohio_police_videos,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -30,7 +39,7 @@ app = FastAPI(
     openapi_url=None if DOCS_DISABLED else "/openapi.json",
 )
 
-MOBILE_PATTERN = re.compile(r"Android|iPhone|iPod|Opera Mini|IEMobile|WPDesktop|BlackBerry|Mobile|webOS|Tablet|iPad", re.I)
+MOBILE_PATTERN = re.compile(r"Android|iPhone|iPod|Opera Mini|IEMobile|WPDesktop|BlackBerry|Mobile|webOS|Tablet|iPad", re.IGNORECASE)
 
 # Explicit allowlist: an allow_origins=["*"] + allow_credentials=True pair makes Starlette
 # reflect the caller's Origin, which hands credentialed cross-origin reads to every site
