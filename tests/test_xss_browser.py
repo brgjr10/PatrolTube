@@ -13,7 +13,6 @@ import re
 import shutil
 import socket
 import subprocess
-import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -111,7 +110,7 @@ def test_hostile_title_does_not_execute_in_a_real_browser(template):
         httpd.shutdown()
         shutil.rmtree(served, ignore_errors=True)
 
-    title = re.search(r"<title>(.*?)</title>", dom, re.S)
+    title = re.search(r"<title>(.*?)</title>", dom, re.DOTALL)
     assert title, dom[:400]
     result = title.group(1)
     assert "PWNED-TITLE" not in result, f"hostile title EXECUTED: {result}"
