@@ -116,7 +116,7 @@ NON_OHIO_STATE_ALT = "|".join(NON_OHIO_STATES)
 # written — caps, or in an address ("Springfield, OH", "OH 43115"). A lowercase
 # standalone "oh" is the interjection, which is why is_ohio_location("oh")
 # returned True.
-OH_ABBREVIATION_RE = re.compile(r",\s*oh\b|\boh\s+\d{5}\b", re.I)
+OH_ABBREVIATION_RE = re.compile(r",\s*oh\b|\boh\s+\d{5}\b", re.IGNORECASE)
 OH_ABBREVIATION_CAPS_RE = re.compile(r"\bOH\b")
 
 
@@ -135,7 +135,7 @@ def _place_belongs_to_another_state(text_lower: str, place: str) -> bool:
     if pattern is None:
         pattern = re.compile(
             re.escape(place) + r"[,\s]+(?:county[,\s]+)?(?:" + NON_OHIO_STATE_ALT + r")\b",
-            re.I,
+            re.IGNORECASE,
         )
         _PLACE_STATE_PATTERNS[place] = pattern
     return bool(pattern.search(text_lower))
