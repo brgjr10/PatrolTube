@@ -1,7 +1,7 @@
 # Replace python:3.11-slim with a digest pin (python:3.11-slim@sha256:<digest>)
 # before the next production build; a floating tag can move underneath you.
 # PATROLTUBE-010.
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
