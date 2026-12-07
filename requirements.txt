@@ -10,7 +10,7 @@ jinja2==3.1.6
 # python-multipart was declared but never imported: the app has no form endpoints.
 
 # Test-only, installed by CI and by developers running the suite.
-pytest==9.1.1
+pytest==9.2.0
 httpx==0.29.0
 
 # Test-only. tests/test_routes.py parses docker-compose.yml with yaml.safe_load
