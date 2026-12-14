@@ -2,7 +2,7 @@
 # The previous pins were ~2 years behind on yt-dlp and, critically, behind on
 # fastapi/starlette — which is why GET / 500'd on the current starlette
 # TemplateResponse signature (PATROLTUBE-006).
-fastapi==0.165.1
+fastapi==0.167.0
 uvicorn==0.55.0
 yt-dlp==2026.11.23
 jinja2==3.1.6
