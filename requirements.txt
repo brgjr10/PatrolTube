@@ -4,7 +4,7 @@
 # TemplateResponse signature (PATROLTUBE-006).
 fastapi==0.167.0
 uvicorn==0.56.0
-yt-dlp==2026.12.6
+yt-dlp==2026.12.12
 jinja2==3.1.6
 
 # python-multipart was declared but never imported: the app has no form endpoints.
